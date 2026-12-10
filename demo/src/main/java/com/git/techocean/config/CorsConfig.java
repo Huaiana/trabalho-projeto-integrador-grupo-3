@@ -27,12 +27,7 @@ public class CorsConfig implements WebMvcConfigurer {
             "http://localhost:8080",
             "http://127.0.0.1:5173",
             "http://127.0.0.1:5174",
-            "http://127.0.0.1:8080",
-            "https://*.lovable.app",
-            "https://*.lovable.dev",
-            "https://*.techocean.pages.dev",
-            "https://techocean.pages.dev",
-            "https://trabalho-projeto-integrador-grupo-3-1.onrender.com");
+            "http://127.0.0.1:8080");
 
     @Value("${CORS_ALLOWED_ORIGIN_PATTERNS:}")
     private String allowedOriginPatterns;

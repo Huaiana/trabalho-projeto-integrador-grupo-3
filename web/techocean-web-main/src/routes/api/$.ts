@@ -1,12 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 
-// Same-origin relay to the Techocean API, so the browser never hits its CORS allow-list.
-// Em produção (build do Cloudflare Pages) aponta sempre para a API no Render, onde o
-// administrador já está cadastrado. O VITE_API_URL do ambiente do Pages é ignorado aqui.
-// Em desenvolvimento local aponta para o Spring Boot rodando em http://localhost:8080.
-const UPSTREAM = import.meta.env?.DEV
-  ? "http://localhost:8080"
-  : "https://trabalho-projeto-integrador-grupo-3-1.onrender.com";
+// Relay local para o backend Spring Boot. A aplicação não depende mais de provedores externos.
+const UPSTREAM = import.meta.env?.DEV ? "http://localhost:8080" : "http://localhost:8080";
 
 async function relay({ request }: { request: Request }) {
   const url = new URL(request.url);

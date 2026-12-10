@@ -17,7 +17,7 @@ public class DatabaseWarning {
     @EventListener(ApplicationReadyEvent.class)
     void warnIfVolatile() {
         if (url == null || url.isBlank() || url.startsWith("jdbc:h2")) {
-            log.error("BANCO VOLATIL (H2 em memoria): todos os dados serao perdidos a cada deploy/reinicio. "
+            log.error("BANCO VOLATIL (H2 em memoria): todos os dados serao perdidos a cada reinicio. "
                     + "Configure SPRING_PROFILES_ACTIVE=production e DB_URL (ou DB_HOST/DB_NAME/DB_USER/DB_PASSWORD) apontando para um PostgreSQL.");
         }
     }

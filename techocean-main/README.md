@@ -75,20 +75,13 @@ npm run build
 npm run preview
 ```
 
-### Publicar no Cloudflare Pages e Railway
+### Executar localmente
 
-O frontend estático é publicado no Cloudflare Pages; a API Java/Spring Boot e o PostgreSQL são executados no Railway. O arquivo `demo/railway.toml` configura o Dockerfile e o healthcheck da API. No monorepo, configure o serviço Railway assim:
+1. Na raiz do projeto, execute `.\mvnw.cmd spring-boot:run` para iniciar a API em `http://localhost:8080`.
+2. Em `web/techocean-web-main`, execute `npm ci` e `npm run dev` para iniciar o frontend em `http://localhost:5173`.
+3. Para gerar o frontend, execute `npm run build`.
 
-1. Crie um projeto no Railway e adicione um serviço PostgreSQL. O banco e a API devem estar no mesmo projeto e ambiente.
-2. Adicione um serviço a partir do repositório GitHub para a API. Defina o **Root Directory** como `/demo` e o **Railway Config File** como `/demo/railway.toml`. O Dockerfile selecionado é `Dockerfile`.
-3. No serviço da API, defina `SPRING_PROFILES_ACTIVE=production`, `APP_AUTH_SECRET` (secreto estável de pelo menos 32 bytes) e `CORS_ALLOWED_ORIGIN_PATTERNS=https://techocean-web.pages.dev,https://*.techocean-web.pages.dev`. Se usar domínio próprio, inclua sua origem HTTPS nessa lista.
-4. Crie variáveis de referência para o banco usando o nome exato do serviço PostgreSQL (o exemplo usa `Postgres`): `DB_HOST=${{Postgres.PGHOST}}`, `DB_PORT=${{Postgres.PGPORT}}`, `DB_NAME=${{Postgres.PGDATABASE}}`, `DB_USER=${{Postgres.PGUSER}}` e `DB_PASSWORD=${{Postgres.PGPASSWORD}}`. Não exponha essas credenciais. Gere um domínio público para a API no Railway e confirme que `https://<domínio-da-api>/actuator/health` responde com status saudável.
-5. No Cloudflare Pages, conecte o repositório e use Root Directory `web/techocean-web-main`, build command `npm ci && npm run build` e build output directory `dist`. Defina `VITE_API_URL` como a URL pública HTTPS da API Railway (sem caminho final). A configuração `wrangler.toml` informa a pasta de saída e `public/_redirects` mantém o fallback da SPA.
-6. Depois que o Cloudflare Pages criar o site, confirme a URL do projeto Pages e mantenha essa origem em `CORS_ALLOWED_ORIGIN_PATTERNS` no Railway. Após qualquer mudança nas variáveis, redeploy os serviços afetados.
-
-Para provisionar o primeiro administrador em um banco vazio, defina `ADMIN_SETUP_TOKEN` como variável **secreta e temporária** no Railway e envie uma chamada `POST /admin/setup` com esse valor no cabeçalho `X-Admin-Setup-Token` e `nome`, `email` e `senha` no corpo JSON. O formulário de primeiro acesso não aparece na tela de login; o endpoint recusa a operação quando já existe um administrador. Remova o token assim que a conta for criada. Depois, use **Configurações** no painel administrativo para atualizar contas ou criar novos administradores e integrantes da equipe. O banco PostgreSQL novo começa vazio; dados locais ou do banco antigo não são copiados automaticamente. Faça exportação e importação dos dados antes de trocar o tráfego se houver dados a preservar.
-
-Para desenvolvimento local depois da publicação, mantenha o proxy Vite apontando para a API local (`http://127.0.0.1:8080` por padrão). `VITE_API_URL` só é necessário no build publicado.
+Para PostgreSQL local, defina `SPRING_PROFILES_ACTIVE=production` e as variáveis `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER` e `DB_PASSWORD`.
 
 ## API REST
 

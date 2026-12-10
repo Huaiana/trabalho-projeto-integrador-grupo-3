@@ -467,10 +467,10 @@ INSERT INTO agendamento (data_hora, telefone, status, usuario_id)
 SELECT '2026-12-02 16:00:00', '(11) 9 9412-6630', 0, id FROM usuario WHERE email = 'operador@techocean.com.br';
 
 INSERT INTO relatorio (nome, link_documentos) VALUES
-('Relatório de operações — novembro/2026', 'https://techocean.pages.dev/relatorios/operacoes-2026-11'),
-('Relatório de orçamentos aprovados — 4º tri/2026', 'https://techocean.pages.dev/relatorios/orcamentos-2026-q4'),
-('Indicadores de desempenho portuário (KPIs) — 2026', 'https://techocean.pages.dev/relatorios/kpis-portuarios-2026'),
-('Auditoria de cadeia fria e contêineres Reefer — nov/2026', 'https://techocean.pages.dev/relatorios/reefer-2026-11');
+('Relatório de operações — novembro/2026', 'http://localhost:5173/relatorios/operacoes-2026-11'),
+('Relatório de orçamentos aprovados — 4º tri/2026', 'http://localhost:5173/relatorios/orcamentos-2026-q4'),
+('Indicadores de desempenho portuário (KPIs) — 2026', 'http://localhost:5173/relatorios/kpis-portuarios-2026'),
+('Auditoria de cadeia fria e contêineres Reefer — nov/2026', 'http://localhost:5173/relatorios/reefer-2026-11');
 
 INSERT INTO referencia_compartilhada (tipo, nome, categoria, descricao, valor) VALUES
 ('SRV', 'Transporte marítimo conteinerizado — Exportação', 'Logística portuária', 'Frete porta a porta, Dry Box 40''.', 48750.90),

@@ -44,25 +44,24 @@ npm run lint
 
 O build TanStack/Nitro gera a saída em `.output`; não use a pasta `dist` do frontend antigo.
 
-## Publicação
+## Execução local
 
-- **Frontend:** Cloudflare, diretório `web/techocean-web-main`, comando `npm ci && npm run build`. O build gera a configuração do Worker SSR em `.output/server/wrangler.json`. A rota de servidor `/api` encaminha para a API remota definida no código do frontend.
-- **API e banco:** Railway usando o Dockerfile da raiz e um PostgreSQL no mesmo projeto. Configure `SPRING_PROFILES_ACTIVE=production`, as variáveis `DB_*` ligadas às variáveis `PG*` do PostgreSQL, `APP_AUTH_SECRET` e `CORS_ALLOWED_ORIGIN_PATTERNS` com o domínio Pages do site. As instruções completas estão em [backend/techocean-main/README.md](./backend/techocean-main/README.md).
-
-O banco novo começa vazio. Exporte e importe os dados do banco antigo antes de direcionar o tráfego se precisar preservá-los.
+- Frontend: entre em `web/techocean-web-main` e execute `npm ci`, `npm run dev` e `npm run build`.
+- API: execute `.\mvnw.cmd spring-boot:run` na raiz do projeto.
+- Banco local padrão: H2. Para PostgreSQL, configure `SPRING_PROFILES_ACTIVE=production` e `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER` e `DB_PASSWORD`.
 
 ## Acesso administrativo
 
-O sistema não cria uma conta ou senha padrão. Para provisionar o primeiro administrador em um banco vazio, configure no serviço da API no Railway, como variáveis **secretas**:
+O sistema não cria uma conta ou senha padrão. Para provisionar o primeiro administrador em um banco vazio, configure temporariamente estas variáveis no processo da API:
 
 - `APP_AUTH_SECRET`: chave aleatória estável de pelo menos 32 bytes. Mantenha o mesmo valor entre reinícios e não a coloque no repositório nem em variáveis `VITE_*`.
 - `ADMIN_SETUP_TOKEN`: token aleatório temporário para o provisionamento inicial pela API.
 
-O provisionamento inicial é feito por uma chamada `POST /admin/setup`, enviando `X-Admin-Setup-Token` e os campos `nome`, `email` e `senha` no corpo JSON. Esse formulário não aparece na tela de login; o endpoint recusa a operação quando já existe um administrador. Assim que a conta for criada, remova `ADMIN_SETUP_TOKEN` do serviço Railway e faça novo deploy.
+O provisionamento inicial é feito por uma chamada `POST /admin/setup`, enviando `X-Admin-Setup-Token` e os campos `nome`, `email` e `senha` no corpo JSON. Esse formulário não aparece na tela de login; o endpoint recusa a operação quando já existe um administrador. Assim que a conta for criada, remova `ADMIN_SETUP_TOKEN` do ambiente da API.
 
 Depois de entrar como administrador, use **Configurações** no painel para atualizar dados e senhas das contas ou criar novas contas de administrador e equipe. Para editar uma conta sem trocar sua senha, deixe o campo senha em branco.
 
-O Railway exige um `APP_AUTH_SECRET` estável com pelo menos 32 bytes antes de iniciar a API em produção; configure-o como secret no serviço da API. Configure `ADMIN_SETUP_TOKEN` como secret temporário e remova-o do ambiente após o provisionamento inicial. Não coloque nenhum desses valores no Git ou em variáveis `VITE_*`, nem os envie em mensagens.
+O `APP_AUTH_SECRET` precisa ter pelo menos 32 bytes antes de iniciar a API em produção local. Configure `ADMIN_SETUP_TOKEN` como secret temporário e remova-o do ambiente após o provisionamento inicial. Não coloque nenhum desses valores no Git ou em variáveis `VITE_*`, nem os envie em mensagens.
 
 Localmente, o comando acima define apenas um token temporário no terminal atual; a chave de assinatura fica efêmera no perfil de desenvolvimento. Não reutilize esses valores na produção.
 
