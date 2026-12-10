@@ -1,6 +1,4 @@
 export const LOCAL_API_URL = "/api";
-// Production deployments must provide VITE_API_URL at build time.
-export const PRODUCTION_API_URL = "https://techocean-api.huaydarc.workers.dev";
 export const API_REQUEST_TIMEOUT_MS = 60_000;
 const ACCESS_TOKEN_STORAGE_KEY = "techocean.accessToken";
 
@@ -106,7 +104,7 @@ export async function apiRequest(path, options = {}, { authenticated = true } = 
     if (timedOut) throw timeoutError;
     const guidance = import.meta.env?.DEV
       ? "Confirme o Spring Boot em localhost:8080 e o proxy /api do Vite."
-      : "Verifique VITE_API_URL, a disponibilidade do serviço e o CORS.";
+      : "Verifique a disponibilidade da API local e o CORS.";
     throw new ApiError(
       `Não foi possível conectar à API (${API_BASE_URL}). ${guidance}`,
       0,
